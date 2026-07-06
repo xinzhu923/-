@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design Tokens — Cream + Macaron Palette / 8px Grid
+   ============================================================ */
+:root {
+  /* ── Background ── */
+  --bg:            #FAF8F5;
+  --bg-warm:       #F7F4F0;
+  --bg-cool:       #F3F2F7;
+  --bg-card:       #FFFFFF;
+
+  /* ── Macaron Accents ── */
+  --cyan:          #7EC8C8;
+  --cyan-soft:     rgba(126, 200, 200, 0.18);
+  --cyan-glow:     rgba(126, 200, 200, 0.30);
+
+  --peach:         #F0A890;
+  --peach-soft:    rgba(240, 168, 144, 0.16);
+  --peach-glow:    rgba(240, 168, 144, 0.28);
+
+  --lavender:      #B8A8D8;
+  --lavender-soft: rgba(184, 168, 216, 0.18);
+  --lavender-glow: rgba(184, 168, 216, 0.30);
+
+  /* ── Gradients ── */
+  --gradient-hero:   linear-gradient(135deg, #7EC8C8 0%, #B8A8D8 50%, #F0A890 100%);
+  --gradient-soft:   linear-gradient(135deg, #C8E8E8 0%, #D8D0E8 50%, #F8D8C8 100%);
+  --gradient-card:   linear-gradient(135deg, rgba(126,200,200,0.12) 0%, rgba(184,168,216,0.12) 100%);
+
+  /* ── Text ── */
+  --text-heading:   #2D2D2D;
+  --text-body:      #6B6B6B;
+  --text-muted:     #A0A0A0;
+  --text-inverse:   #FFFFFF;
+
+  /* ── Borders ── */
+  --border:         rgba(0, 0, 0, 0.05);
+  --border-hover:   rgba(126, 200, 200, 0.30);
+  --border-colored: rgba(184, 168, 216, 0.25);
+
+  /* ── Shadows (soft glow, no heavy blacks) ── */
+  --shadow-xs:      0 1px  8px  rgba(0, 0, 0, 0.02);
+  --shadow-sm:      0 2px 16px  rgba(0, 0, 0, 0.03);
+  --shadow-md:      0 4px 24px  rgba(0, 0, 0, 0.05);
+  --shadow-lg:      0 8px 40px  rgba(0, 0, 0, 0.06);
+  --shadow-glow:    0 4px 20px  rgba(126, 200, 200, 0.20);
+
+  /* ── Spacing (8px grid) ── */
+  --space-xs:  8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl:64px;
+  --space-3xl:96px;
+  --space-4xl:128px;
+
+  /* ── Radii ── */
+  --radius-sm:  12px;
+  --radius-md:  20px;
+  --radius-lg:  24px;
+  --radius-full: 100px;
+
+  /* ── Line ── */
+  --line-weight: 1px;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #D8D4D0 #FAF8F5;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+body.opening { overflow: hidden; touch-action: none; }
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F7F4F0; }
+::-webkit-scrollbar-thumb { background: #D8D4D0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B8B4B0; }
+
+/* ============================================================
+   Container
+   ============================================================ */
+.container-site {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+@media (max-width: 1280px) { .container-site { padding: 0 48px; } }
+@media (max-width: 768px)  { .container-site { padding: 0 var(--space-md); } }
+
+/* ============================================================
+   Section Spacing — 8px grid
+   ============================================================ */
+section {
+  contain: layout style paint;
+  padding-top:    var(--space-4xl);     /* 128px */
+  padding-bottom: var(--space-4xl);
+}
+
+.section-header {
+  margin-bottom: var(--space-2xl);      /* 64px */
+}
+
+/* ============================================================
+   Typography Hierarchy
+   ============================================================ */
+
+/* English label — small, wide-spaced, gradient accent */
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+  display: inline-block;
+}
+
+/* Chinese section title — large, dark charcoal */
+.section-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-sm);
+  color: var(--text-heading);
+}
+
+/* Body description */
+.section-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-body);
+  max-width: 560px;
+}
+
+/* Card title */
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-heading);
+}
+
+/* Card body */
+.card-body {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+/* ============================================================
+   Opening Curtain — Cream
+   ============================================================ */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(180deg, #FAF8F5 0%, #F3F2F7 100%);
+  pointer-events: all;
+  will-change: transform;
+}
+
+/* ============================================================
+   Text Mask Reveal
+   ============================================================ */
+.text-reveal-wrapper {
+  overflow: hidden;
+  display: block;
+}
+.text-reveal-wrapper .text-reveal-inner {
+  display: block;
+}
+
+/* ============================================================
+   Image Clip Reveal
+   ============================================================ */
+.img-reveal {
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================================
+   Subtle Dot Grid Background
+   ============================================================ */
+.bg-grid {
+  position: relative;
+}
+.bg-grid::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle, rgba(160,160,160,0.10) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ============================================================
+   Glass Card — unified
+   ============================================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: var(--line-weight) solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-card:hover {
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  border-color: rgba(184, 168, 216, 0.30);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   Gradient Button
+   ============================================================ */
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 14px;
+  color: #FFFFFF;
+  background: var(--gradient-hero);
+  box-shadow: 0 4px 20px rgba(126, 200, 200, 0.25);
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+.btn-gradient:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(126, 200, 200, 0.35);
+}
+.btn-gradient:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-heading);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  border: var(--line-weight) solid var(--border);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+.btn-outline:hover {
+  border-color: var(--cyan);
+  box-shadow: var(--shadow-glow);
+  color: var(--cyan);
+}
+
+/* ============================================================
+   Pill Tag
+   ============================================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  border: var(--line-weight) solid var(--border);
+  background: #FFFFFF;
+  color: var(--text-body);
+}
+.pill.accent {
+  background: var(--cyan-soft);
+  border-color: rgba(126, 200, 200, 0.22);
+  color: var(--cyan);
+}
+
+/* ============================================================
+   Hero Canvas
+   ============================================================ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.hero-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   Card Shine — subtle, no harsh glare
+   ============================================================ */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  transition: left 0.7s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+.card-shine:hover::before { left: 100%; }
+
+/* ============================================================
+   Hover Line (nav)
+   ============================================================ */
+.hover-line {
+  position: relative;
+  color: var(--text-body);
+  transition: color 0.3s ease;
+}
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--gradient-hero);
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+.hover-line:hover { color: var(--text-heading); }
+.hover-line:hover::after { width: 100%; }
+
+/* ============================================================
+   Floating Animation
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+/* ============================================================
+   RESPONSIVE: Tablet (≤1280px)
+   ============================================================ */
+@media (max-width: 1280px) {
+  section {
+    padding-top:    var(--space-3xl) !important;
+    padding-bottom: var(--space-3xl) !important;
+  }
+  .about-grid { grid-template-columns: 1fr !important; gap: var(--space-xl) !important; }
+  .about-grid .about-image-col { max-width: 360px !important; margin: 0 auto !important; }
+  .projects-grid { gap: var(--space-sm) !important; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .floating-tag { display: none !important; }
+}
+
+/* ============================================================
+   RESPONSIVE: Mobile (≤768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  section {
+    padding-top:    var(--space-2xl) !important;
+    padding-bottom: var(--space-2xl) !important;
+  }
+  .hero-title { font-size: clamp(32px, 8vw, 48px) !important; }
+  .hero-subtitle { font-size: 15px !important; }
+  .hero-cta { flex-direction: column; width: 100%; }
+  .hero-cta a { width: 100%; justify-content: center; }
+  .about-stats { grid-template-columns: repeat(2, 1fr) !important; gap: var(--space-sm) !important; }
+  .about-pills { gap: var(--space-xs) !important; margin-bottom: var(--space-sm) !important; }
+  .projects-grid { grid-template-columns: 1fr !important; }
+  .skills-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-float { animation: none !important; }
+  .curtain-overlay { display: none !important; }
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+body.reduced-motion .animate-float { animation: none !important; }
+body.reduced-motion .curtain-overlay { display: none !important; }
+body.reduced-motion .hero-bg canvas { display: none !important; }
